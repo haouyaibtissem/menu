@@ -195,23 +195,184 @@ img {
     font-size: 18px;
 }
 
-@media(max-width: 700px) {
+/* ================================
+   CART RESPONSIVE DESIGN
+================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
 
     .container {
-        width: 95%;
-        padding: 12px;
-        overflow-x: auto;
+        width: 94%;
+        margin: 25px auto;
+        padding: 22px;
     }
 
+    h1 {
+        font-size: 27px;
+    }
+
+    th, td {
+        padding: 12px 9px;
+        font-size: 14px;
+    }
+
+    img {
+        width: 75px;
+        height: 65px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    body {
+        background: #f7f3eb;
+    }
+
+    .container {
+        width: 94%;
+        margin: 15px auto;
+        padding: 16px 12px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 23px;
+        margin: 10px 0 22px;
+        
+    }
+
+    /* Cart table */
     table {
-        min-width: 650px;
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-collapse: collapse;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table th {
+        padding: 12px 10px;
+        font-size: 12px;
+        
+    }
+
+    table td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    img {
+        width: 65px;
+        height: 60px;
+        border-radius: 8px;
+    }
+
+    /* Quantity buttons */
+    .qty-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        min-height: 28px;
+        padding: 5px;
+        
+        border-radius: 6px;
+    }
+
+    /* Delete button */
+    .delete {
+        display: inline-block;
+        padding: 8px 11px;
+        font-size: 12px;
+        
+        border-radius: 7px;
+    }
+
+    /* Total */
+    .total {
+        font-size: 21px;
+        text-align: right;
+        margin-top: 15px;
+        
+    }
+
+    /* Checkout */
+    .checkout {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        padding: 14px 12px;
+        font-size: 14px;
+        border-radius: 9px;
+        
+        margin-top: 12px;
+    }
+
+    /* Order status */
+    .order-status {
+        padding: 18px 12px;
+        margin: 18px 0;
+        border-radius: 12px;
+    }
+
+    .order-status h2 {
+        font-size: 20px;
+    }
+
+    .order-status h3 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .order-status p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    #countdown {
+        font-size: 32px;
+        margin: 12px;
+    }
+
+    .empty {
+        padding: 20px 8px;
+        font-size: 15px;
+    }
+
+    .empty h2 {
+        font-size: 20px;
+    }
+
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+
+    .container {
+        width: 96%;
+        padding: 12px 8px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .total {
+        font-size: 18px;
+    }
+
+    #countdown {
+        font-size: 27px;
     }
 }
 
 </style>
 
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>

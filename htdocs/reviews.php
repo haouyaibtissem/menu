@@ -88,7 +88,6 @@ if (isset($_POST['send'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <title>Review Bella Italiano</title>
 
@@ -168,8 +167,6 @@ button {
     color: #d4a017;
 }
 </style>
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>

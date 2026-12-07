@@ -26,7 +26,6 @@ if(isset($_POST['register'])){
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <title>Register - Bella Italiano</title>
 <style>
@@ -108,8 +107,6 @@ a{
 color:#0d3b2e;
 }
 </style>
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
 <div class="register-box">

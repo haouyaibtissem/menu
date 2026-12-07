@@ -6,7 +6,6 @@ $result = mysqli_query($conn,$sql);
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <title>Customer Reviews</title>
 <style>
@@ -57,8 +56,6 @@ text-decoration:none;
 border-radius:6px;
 }
 </style>
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
 <div class="container">

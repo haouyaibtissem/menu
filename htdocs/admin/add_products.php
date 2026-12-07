@@ -38,7 +38,6 @@ if(isset($_POST['add'])){
 <html>
 
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta charset="UTF-8">
 
@@ -119,8 +118,6 @@ label {
 
 </style>
 
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>

@@ -15,7 +15,6 @@ $result = mysqli_query($conn,$sql);
 <html lang="en">
 
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta charset="UTF-8">
 
@@ -148,8 +147,6 @@ background:#c0392b;
 
 </style>
 
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>

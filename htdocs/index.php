@@ -726,9 +726,372 @@ height: 80px;
 resize:none;
 
 }
-</style>
+/* MOBILE */
 
-<link rel="stylesheet" href="/css/responsive.css">
+@media (max-width: 600px) {
+
+    .my-order {
+        width: 90%;
+        box-sizing: border-box;
+        padding: 18px;
+    }
+
+    #countdown {
+        font-size: 35px;
+    }
+
+    .stars {
+        font-size: 32px;
+    }
+
+    #sendOrderBtn {
+        width: 90%;
+    }
+
+}
+/* =================================
+   MOBILE RESPONSIVE - FINAL VERSION
+   Desktop design remains unchanged
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        margin: 0;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    /* HEADER */
+
+    header {
+        width: 100%;
+        height: auto;
+        min-height: 650px;
+        border-radius: 0 0 16px 16px;
+        background-size: contain;
+        background-position: center bottom;
+        background-repeat: no-repeat;
+        background-color: black;
+    }
+
+    header nav {
+        width: 100%;
+        padding: 18px 14px 230px;
+    }
+
+    header nav table {
+        width: 100%;
+        display: block;
+    }
+
+    header nav table tbody,
+    header nav table tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 14px;
+    }
+
+    header nav table td {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 2px;
+    }
+
+    header nav table a {
+        font-size: 12px;
+    }
+
+    .brand {
+        margin: 0 auto;
+    }
+
+    .icon-btn {
+        margin: 0;
+    }
+
+    header nav p {
+        text-align: center;
+        font-size: clamp(25px, 8vw, 42px);
+    }
+
+    #r1 {
+        font-size: clamp(38px, 12vw, 64px);
+    }
+
+    #u1 {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 12px auto;
+    }
+
+    #t1 {
+        display: block;
+        text-align: center;
+    }
+
+    #b1, #y1, #i1 {
+        margin: 8px 4px;
+        max-width: 100%;
+    }
+
+
+    /* CATEGORIES */
+
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px;
+    }
+
+
+    /* MENU */
+
+    .menu {
+        width: 100%;
+        padding: 20px 12px;
+    }
+
+    .menu-container,
+    .products,
+    .product-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .product-card,
+    .menu-card,
+    .card {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .product-card img,
+    .menu-card img,
+    .card img {
+        width: 100%;
+        max-width: 100%;
+        object-fit: cover;
+    }
+
+
+    /* FOOD CARDS */
+
+    .cards,
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .n1 {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    /* FOOD IMAGES */
+
+    .n1 .x1 {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 260px !important;
+        object-fit: cover !important;
+        object-position: center;
+        margin: 0;
+        padding: 0;
+        transform: none !important;
+    }
+
+    .n1:hover .x1 {
+        transform: none !important;
+    }
+
+    /* FOOD CONTENT */
+
+    .n1 .content {
+        position: absolute;
+        bottom: -100%;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        background: white;
+        overflow-wrap: anywhere;
+        transition: bottom 0.4s ease;
+        z-index: 2;
+    }
+
+    .n1.show-content .content {
+        bottom: 0;
+    }
+
+
+    /* CART */
+
+    .cart-panel {
+        width: min(100%, 380px);
+        right: -105%;
+        padding: 18px;
+    }
+
+    .cart-panel.active {
+        right: 0;
+    }
+
+
+    /* SERVICES */
+
+    .services {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: calc(100% - 24px);
+        height: auto;
+        margin: 28px auto;
+    }
+
+    .services .service-box {
+        padding: 16px 12px;
+        gap: 10px;
+        border-bottom: 1px solid #ececec;
+    }
+
+    .services .service-box i {
+        font-size: 28px;
+    }
+
+
+    /* FORMS */
+
+    .forms-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        padding: 10px;
+    }
+
+    #n6, #n7 {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 350px;
+        padding: 15px;
+        margin: 0;
+    }
+
+    #n6 h2, #n7 h2 {
+        margin: 15px 0;
+        font-size: 20px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    #b8 {
+        margin: 10px 0 20px;
+        text-align: center;
+    }
+
+    #n6 input, #n7 input,
+    #n6 select, #n7 select {
+        width: 100%;
+        max-width: 100%;
+        margin: 5px 0;
+        padding: 10px;
+    }
+
+    #f5 {
+        margin: 15px 0;
+        width: 100%;
+        padding: 10px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-section {
+        padding: 28px 16px;
+    }
+
+    .footer-section .copyright {
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+
+/* =================================
+   SMALL PHONES
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    header {
+        min-height: 620px;
+        background-size: 100% auto;
+        background-position: center bottom;
+    }
+
+    header nav {
+        padding-bottom: 180px;
+    }
+
+    header nav table tbody,
+    header nav table tr {
+        gap: 8px;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-container,
+    .products,
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .services .service-box {
+        border-right: 0;
+    }
+
+    .cart-panel {
+        padding: 14px;
+    }
+
+    .n1 .x1 {
+        height: 230px !important;
+    }
+}
+</style>
 </head>
 <body>
     <header>

@@ -187,11 +187,13 @@ html{
 .chef-card:hover{
     transform:translateY(-10px);
 }
-
 .chef-card img{
+    display:block;
     width:100%;
-    height:320px;
+    height:auto;
+    aspect-ratio:3 / 4;
     object-fit:cover;
+    object-position:top center;
 }
 
 .chef-card h3{
@@ -317,9 +319,261 @@ footer hr{
     text-align:center;
     color:#999;
 }
-    </style>
 
-<link rel="stylesheet" href="/css/responsive.css">
+/* =========================
+          TABLET
+========================= */
+@media (max-width: 991px) {
+
+    nav {
+        text-align: center;
+        padding: 20px 15px;
+    }
+
+    nav h1 {
+        padding-left: 0;
+        margin: 0 auto 10px;
+        text-align: center;
+    }
+
+    #b1 {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .about {
+        gap: 25px;
+        padding: 40px 5%;
+    }
+
+    .about-img {
+        width: 50%;
+    }
+
+    .about-img img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+    }
+
+    .about-text {
+        width: 50%;
+    }
+
+    .about-text h2 {
+        font-size: 35px;
+    }
+
+    .services h2,
+    .chef h2,
+    .news-content h2 {
+        font-size: clamp(26px, 5vw, 34px);
+        line-height: 1.3;
+    }
+
+    .newsletter {
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+        gap: 20px;
+    }
+
+    .news-image img {
+        max-width: 100%;
+    }
+
+    .news-content {
+        width: 100%;
+    }
+
+    .news-content form {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .news-content input,
+    .news-content button {
+        width: 100%;
+        min-height: 45px;
+        border-radius: 8px;
+    }
+
+    .video-box video {
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+/* =========================
+          MOBILE
+========================= */
+@media (max-width: 768px) {
+
+    header {
+        height: 220px;
+        background-position: center;
+    }
+
+    nav {
+        width: 100%;
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    nav h1 {
+        padding: 0;
+        margin: 0 0 8px;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    #b1 {
+        margin: 0;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .about {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 25px 18px;
+        gap: 20px;
+    }
+
+    .about-img,
+    .about-text {
+        width: 100%;
+    }
+
+    .about-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 380px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-text h2 {
+        font-size: 32px;
+    }
+
+    .about-text h4 {
+        font-size: 20px;
+    }
+
+    .about-text p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .about-text ul {
+        display: inline-block;
+        text-align: left;
+    }
+
+    .video-box {
+        width: 100%;
+        margin: 30px auto;
+        display: flex;
+        justify-content: center;
+    }
+
+    .video-box video {
+        width: 85%;
+        max-width: 300px;
+        height: 450px;
+        margin: 0 auto;
+    }
+
+    .play {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+
+    .services {
+        width: 90%;
+        margin: 50px auto;
+    }
+
+    .chef {
+        padding: 50px 5%;
+    }
+
+    .news-image img {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    footer {
+        padding: 40px 6% 20px;
+    }
+}
+
+/* =========================
+        SMALL PHONES
+========================= */
+@media (max-width: 480px) {
+
+    header {
+        height: 190px;
+    }
+
+    nav h1 {
+        font-size: 23px;
+    }
+
+    #b1 {
+        font-size: 15px;
+    }
+
+    .about {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    .about-img img {
+        max-height: 300px;
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+    }
+
+    .about-text h4 {
+        font-size: 18px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+    }
+
+    .services h2,
+    .chef h2,
+    .news-content h2 {
+        font-size: 24px;
+    }
+
+    .play {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+
+    .video-box video {
+        height: 400px;
+    }
+}
+
+    </style>
 </head>
 
 
@@ -613,26 +867,31 @@ footer hr{
 
 </footer>
 <script>
-    const video = document.getElementById("myVideo");
+const video = document.getElementById("myVideo");
 const playBtn = document.getElementById("playBtn");
 
-playBtn.onclick = function () {
-
-    if(video.paused){
-        video.play();
-        playBtn.style.display = "none";
+playBtn.addEventListener("click", async () => {
+    try {
+        await video.play();
+    } catch (error) {
+        console.error("Video error:", error);
     }
+});
 
-};
+// clic 3la video = pause
+video.addEventListener("click", () => video.pause());
 
-video.onpause = function(){
+video.addEventListener("play", () => {
+    playBtn.style.display = "none";
+});
+
+video.addEventListener("pause", () => {
     playBtn.style.display = "flex";
-};
+});
 
-video.onended = function(){
+video.addEventListener("ended", () => {
     playBtn.style.display = "flex";
-};
-
+});
 </script>
 </body>
 </html>

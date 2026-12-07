@@ -185,8 +185,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         .error { color: #ff7777; }
     </style>
-
-<link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
