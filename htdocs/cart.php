@@ -443,13 +443,20 @@ img {
             <p>Waiting for the chef to start the timer.</p>
 
         <?php } ?>
+    <?php elseif ($active_order['status'] == 'Ready'): ?>
 
+    <h3 class="status-ready">🔔 Your order is ready!</h3>
+    <p>Please proceed with your payment.</p>
 
-<?php elseif ($active_order['status'] == 'Ready'): ?>
+    <button type="button" id="enableSoundBtn" class="checkout">
+        🔊 Enable sound notification
+    </button>
 
-    <h3 class="status-ready">
-        🔔 Your order is ready!
-    </h3>
+    <a class="checkout"
+       href="reviews.php?order_id=<?php echo (int)$active_order['id']; ?>">
+        Payment & Rate Us
+    </a>
+<?php endif; ?>
 
     <p>Please proceed with your payment.</p>
 
@@ -627,6 +634,152 @@ if (countdown) {
 setTimeout(function(){ location.reload(); }, 10000);
 </script>
 <?php endif; ?>
+<script>
+/* ==============READY SOUND========== */
+
+const orderStatus = <?php echo json_encode($active_order['status'] ?? ''); ?>;
+const orderId = <?php echo json_encode((string)($active_order['id'] ?? '')); ?>;
+
+let audioContext = null;
+
+const soundButton = document.getElementById("enableSoundBtn");
+
+const soundKey = "bella_ready_sound_order_" + orderId;
+
+function playReadySound() {
+
+    return new Promise(async (resolve, reject) => {
+
+        try {
+
+            const AudioContextClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContextClass) {
+                reject("Audio is not supported by this browser.");
+                return;
+            }
+
+            if (!audioContext) {
+                audioContext = new AudioContextClass();
+            }
+
+            if (audioContext.state === "suspended") {
+                await audioContext.resume();
+            }
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(
+                880,
+                audioContext.currentTime
+            );
+
+            gain.gain.setValueAtTime(
+                0.25,
+                audioContext.currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + 0.7
+            );
+
+            oscillator.start();
+
+            oscillator.stop(audioContext.currentTime + 0.7);
+
+            oscillator.onended = () => {
+                resolve();
+            };
+
+        } catch (error) {
+            reject(error);
+        }
+
+    });
+}
+
+
+/* Play notification only once for this order */
+
+async function notifyOrderReady() {
+
+    if (orderStatus !== "Ready" || !orderId) {
+        return;
+    }
+
+    // Don't play again if this order was already announced
+    if (localStorage.getItem(soundKey) === "played") {
+        return;
+    }
+
+    try {
+
+        await playReadySound();
+
+        // Save only after successful playback
+        localStorage.setItem(soundKey, "played");
+
+        if (soundButton) {
+            soundButton.textContent = "✓ Sound notification enabled";
+        }
+
+    } catch (error) {
+
+        console.log("Sound notification needs user interaction:", error);
+
+        if (soundButton) {
+            soundButton.textContent = "🔊 Click to hear notification";
+        }
+
+    }
+}
+
+
+/* Enable sound after the user clicks */
+
+if (soundButton) {
+
+    soundButton.addEventListener("click", async function () {
+
+        try {
+
+            await playReadySound();
+
+            localStorage.setItem("bellaSoundEnabled", "yes");
+
+            if (orderStatus === "Ready" && orderId) {
+                localStorage.setItem(soundKey, "played");
+            }
+
+            soundButton.textContent = "✓ Sound is working";
+
+        } catch (error) {
+
+            console.error("Sound error:", error);
+
+            soundButton.textContent = "Sound could not be enabled";
+
+        }
+
+    });
+
+}
+
+
+/* Check order status when page loads */
+
+document.addEventListener("DOMContentLoaded", function () {
+    notifyOrderReady();
+});
+
+</script>
 
 </body>
 </html>
