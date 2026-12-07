@@ -1,0 +1,22 @@
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+database/private_config.php
+
+# Database backups and exports
+*.sql
+*.sql.zip
+*.bak
+
+# Dependencies
+vendor/
+node_modules/
+
+# Local and temporary files
+.DS_Store
+Thumbs.db
+*.log
+
+/htdocs/database/private_config.php

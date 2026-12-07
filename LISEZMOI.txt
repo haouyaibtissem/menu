@@ -1,0 +1,8 @@
+DEPLOIEMENT SUR INFINITYFREE
+1) Cree le compte + une base MySQL (panneau > MySQL Databases). Note host / user / nom de base.
+2) Ouvre phpMyAdmin (depuis le panneau) > Import > ta base exportee (ou database_schema_inferred.sql).
+3) Edite htdocs/database/config.php : remplace sqlXXX..., if0_XXXXXXXX, mot de passe, nom de base.
+4) Envoie TOUT le contenu du dossier htdocs/ dans le dossier htdocs/ du compte (File Manager ou FTP).
+   - Site client : https://ton-site.infinityfreeapp.com/
+   - Admin       : https://ton-site.infinityfreeapp.com/admin/dashboard.php (connexion via login.php avec un compte role=admin)
+Attention: les noms de fichiers sont sensibles a la casse sur l'hebergeur (Linux).

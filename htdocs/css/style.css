@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+    background:#f8f5e9;
+    color:#333;
+
+}
+
+
+
+.container{
+
+    width:90%;
+    margin:auto;
+
+}
+
+
+/* Navbar */
+
+header{
+
+    background:#0d3b2e;
+    padding:20px;
+
+}
+
+
+
+nav{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+
+
+.logo{
+
+    color:#f5d76e;
+    font-size:30px;
+    font-weight:bold;
+
+}
+
+
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+
+}
+
+
+
+nav a:hover{
+
+    color:#d62828;
+
+}
+
+
+
+
+/* Buttons */
+
+.btn{
+
+    background:#d62828;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+
+.btn:hover{
+
+    background:#0d3b2e;
+
+}
+
+
+
+/* Cards */
+
+.card{
+
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+
+
+.card img{
+
+    width:100%;
+    border-radius:15px;
+
+}
+
+
+
+/* Forms */
+
+.form-box{
+
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+
+}
+
+
+
+input,textarea,select{
+
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+/* Footer */
+footer{
+
+    background:#0d3b2e;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+
+}
