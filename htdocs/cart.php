@@ -142,6 +142,7 @@ img {
     border: none;
     cursor: pointer;
     font-size: 15px;
+    box-sizing: border-box;
 }
 
 .total {
@@ -195,11 +196,10 @@ img {
     font-size: 18px;
 }
 
-/* ================================
+/* =================================
    CART RESPONSIVE DESIGN
-================================ */
+================================= */
 
-/* Tablet */
 @media (max-width: 900px) {
 
     .container {
@@ -223,7 +223,8 @@ img {
     }
 }
 
-/* Mobile */
+/* MOBILE */
+
 @media (max-width: 600px) {
 
     body {
@@ -241,10 +242,8 @@ img {
     h1 {
         font-size: 23px;
         margin: 10px 0 22px;
-        
     }
 
-    /* Cart table */
     table {
         display: block;
         width: 100%;
@@ -257,7 +256,6 @@ img {
     table th {
         padding: 12px 10px;
         font-size: 12px;
-        
     }
 
     table td {
@@ -271,7 +269,6 @@ img {
         border-radius: 8px;
     }
 
-    /* Quantity buttons */
     .qty-btn {
         display: inline-flex;
         align-items: center;
@@ -279,41 +276,32 @@ img {
         min-width: 28px;
         min-height: 28px;
         padding: 5px;
-        
         border-radius: 6px;
     }
 
-    /* Delete button */
     .delete {
         display: inline-block;
         padding: 8px 11px;
         font-size: 12px;
-        
         border-radius: 7px;
     }
 
-    /* Total */
     .total {
         font-size: 21px;
         text-align: right;
         margin-top: 15px;
-        
     }
 
-    /* Checkout */
     .checkout {
         display: block;
         width: 100%;
-        box-sizing: border-box;
         text-align: center;
         padding: 14px 12px;
         font-size: 14px;
         border-radius: 9px;
-        
         margin-top: 12px;
     }
 
-    /* Order status */
     .order-status {
         padding: 18px 12px;
         margin: 18px 0;
@@ -347,10 +335,10 @@ img {
     .empty h2 {
         font-size: 20px;
     }
-
 }
 
-/* Small phones */
+/* SMALL PHONES */
+
 @media (max-width: 360px) {
 
     .container {
@@ -380,7 +368,6 @@ img {
 <div class="container">
 
 <h1>Your Basket 🛒</h1>
-
 
 <!-- =====================================
      3. ORDER STATUS
@@ -426,7 +413,6 @@ img {
         if ($duration > 0 && !empty($started)) {
 
             $deadline = strtotime($started) + $duration;
-            $remaining = max(0, $deadline - time());
 
         ?>
 
@@ -443,27 +429,24 @@ img {
             <p>Waiting for the chef to start the timer.</p>
 
         <?php } ?>
+
+
     <?php elseif ($active_order['status'] == 'Ready'): ?>
 
-    <h3 class="status-ready">🔔 Your order is ready!</h3>
-    <p>Please proceed with your payment.</p>
+        <h3 class="status-ready">
+            🔔 Your order is ready!
+        </h3>
 
-    <button type="button" id="enableSoundBtn" class="checkout">
-        🔊 Enable sound notification
-    </button>
+        <p>Please proceed with your payment.</p>
 
-    <a class="checkout"
-       href="reviews.php?order_id=<?php echo (int)$active_order['id']; ?>">
-        Payment & Rate Us
-    </a>
-<?php endif; ?>
+        <button type="button" id="enableSoundBtn" class="checkout">
+            🔊 Enable sound notification
+        </button>
 
-    <p>Please proceed with your payment.</p>
-
-    <a class="checkout"
-       href="reviews.php?order_id=<?php echo (int)$active_order['id']; ?>">
-        Payment & Rate Us
-    </a>
+        <a class="checkout"
+           href="reviews.php?order_id=<?php echo (int)$active_order['id']; ?>">
+            Payment &amp; Rate Us
+        </a>
 
 
     <?php elseif ($active_order['status'] == 'Rejected'): ?>
@@ -483,12 +466,6 @@ img {
 </div>
 
 <?php endif; ?>
-
-
-<!-- =====================================
-     4. CART PRODUCTS
-====================================== -->
-
 <?php if (count($cart_items) > 0): ?>
 
 <table>
@@ -628,14 +605,29 @@ if (countdown) {
 
 </script>
 
-<?php if ($active_order && in_array($active_order['status'], ['Pending','Accepted','Preparing'])): ?>
+
+<!-- =====================================
+     6. AUTO REFRESH ORDER STATUS
+====================================== -->
+
+<?php if ($active_order && in_array($active_order['status'], ['Pending', 'Accepted', 'Preparing'])): ?>
+
 <script>
-// Rafraichit la page pour suivre l'etat de la commande (cuisine)
-setTimeout(function(){ location.reload(); }, 10000);
+
+setTimeout(function() {
+    location.reload();
+}, 10000);
+
 </script>
+
 <?php endif; ?>
+
+
+<!-- =====================================
+     7. BELLA ITALIANO READY SOUND
+====================================== -->
+
 <script>
-/* ==============READY SOUND========== */
 
 const orderStatus = <?php echo json_encode($active_order['status'] ?? ''); ?>;
 const orderId = <?php echo json_encode((string)($active_order['id'] ?? '')); ?>;
@@ -646,67 +638,60 @@ const soundButton = document.getElementById("enableSoundBtn");
 
 const soundKey = "bella_ready_sound_order_" + orderId;
 
-function playReadySound() {
 
-    return new Promise(async (resolve, reject) => {
+// PLAY SOUND
 
-        try {
+async function playReadySound() {
 
-            const AudioContextClass =
-                window.AudioContext || window.webkitAudioContext;
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
 
-            if (!AudioContextClass) {
-                reject("Audio is not supported by this browser.");
-                return;
-            }
+    if (!AudioContextClass) {
+        throw new Error("Audio is not supported by this browser.");
+    }
 
-            if (!audioContext) {
-                audioContext = new AudioContextClass();
-            }
+    if (!audioContext) {
+        audioContext = new AudioContextClass();
+    }
 
-            if (audioContext.state === "suspended") {
-                await audioContext.resume();
-            }
+    if (audioContext.state === "suspended") {
+        await audioContext.resume();
+    }
 
-            const oscillator = audioContext.createOscillator();
-            const gain = audioContext.createGain();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
 
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
 
-            oscillator.type = "sine";
-            oscillator.frequency.setValueAtTime(
-                880,
-                audioContext.currentTime
-            );
+    oscillator.type = "sine";
 
-            gain.gain.setValueAtTime(
-                0.25,
-                audioContext.currentTime
-            );
+    oscillator.frequency.setValueAtTime(
+        880,
+        audioContext.currentTime
+    );
 
-            gain.gain.exponentialRampToValueAtTime(
-                0.001,
-                audioContext.currentTime + 0.7
-            );
+    gain.gain.setValueAtTime(
+        0.25,
+        audioContext.currentTime
+    );
 
-            oscillator.start();
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.7
+    );
 
-            oscillator.stop(audioContext.currentTime + 0.7);
+    oscillator.start();
 
-            oscillator.onended = () => {
-                resolve();
-            };
+    oscillator.stop(audioContext.currentTime + 0.7);
 
-        } catch (error) {
-            reject(error);
-        }
-
+    return new Promise(resolve => {
+        oscillator.onended = resolve;
     });
 }
 
 
-/* Play notification only once for this order */
+// CHECK IF ORDER IS READY
 
 async function notifyOrderReady() {
 
@@ -714,7 +699,6 @@ async function notifyOrderReady() {
         return;
     }
 
-    // Don't play again if this order was already announced
     if (localStorage.getItem(soundKey) === "played") {
         return;
     }
@@ -723,40 +707,38 @@ async function notifyOrderReady() {
 
         await playReadySound();
 
-        // Save only after successful playback
         localStorage.setItem(soundKey, "played");
 
         if (soundButton) {
-            soundButton.textContent = "✓ Sound notification enabled";
+            soundButton.textContent = "✓ Sound notification played";
         }
 
     } catch (error) {
 
-        console.log("Sound notification needs user interaction:", error);
+        console.log("Sound requires user interaction:", error);
 
         if (soundButton) {
             soundButton.textContent = "🔊 Click to hear notification";
         }
-
     }
 }
 
 
-/* Enable sound after the user clicks */
+// ENABLE SOUND BUTTON
 
 if (soundButton) {
 
-    soundButton.addEventListener("click", async function () {
+    soundButton.addEventListener("click", async function() {
 
         try {
 
             await playReadySound();
 
-            localStorage.setItem("bellaSoundEnabled", "yes");
-
             if (orderStatus === "Ready" && orderId) {
                 localStorage.setItem(soundKey, "played");
             }
+
+            localStorage.setItem("bellaSoundEnabled", "yes");
 
             soundButton.textContent = "✓ Sound is working";
 
@@ -765,19 +747,15 @@ if (soundButton) {
             console.error("Sound error:", error);
 
             soundButton.textContent = "Sound could not be enabled";
-
         }
 
     });
-
 }
 
 
-/* Check order status when page loads */
+// CHECK READY STATUS WHEN PAGE LOADS
 
-document.addEventListener("DOMContentLoaded", function () {
-    notifyOrderReady();
-});
+notifyOrderReady();
 
 </script>
 
