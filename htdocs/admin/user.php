@@ -13,8 +13,9 @@ $result = mysqli_query($conn,$sql);
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <style>
 .container{
-margin-left:260px;
+/* margin-left:260px; */
 padding:40px;
+justify-content: center;
 }
 h1{
 color:#0d3b2e;
