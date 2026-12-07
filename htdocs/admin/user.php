@@ -6,6 +6,7 @@ $result = mysqli_query($conn,$sql);
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <title>Users - Bella Italiano Admin</title>
 <link rel="stylesheet" href="css/dashboard.css">
@@ -56,6 +57,8 @@ text-decoration:none;
 border-radius:6px;
 }
 </style>
+
+<link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
 <?php include("sidebar.php"); ?>

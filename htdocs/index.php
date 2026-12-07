@@ -727,6 +727,8 @@ resize:none;
 
 }
 </style>
+
+<link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
     <header>

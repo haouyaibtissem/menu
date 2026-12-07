@@ -318,6 +318,8 @@ footer hr{
     color:#999;
 }
     </style>
+
+<link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 

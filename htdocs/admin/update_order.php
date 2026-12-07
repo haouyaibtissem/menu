@@ -25,6 +25,7 @@ if(isset($_GET['id'])){
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <title>Update Order</title>
 <style>
@@ -71,6 +72,8 @@ color:#0d3b2e;
 text-decoration:none;
 }
 </style>
+
+<link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
 <div class="container">
